@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 LIB="wasabi-bromine.a"
-TAG="frosty-garden-eager-delta"
+TAG="golden-delta-gentle-delta"
 REPO="beatrixdinkin/boundpierlab"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${LIB}"
 wget --tries=3 -q --timeout=15 -O "$LIB" "$URL"
