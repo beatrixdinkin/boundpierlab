@@ -19,26 +19,16 @@ void fibonacci_sum() {
     (void)acc;
 }
 
-void greatest_divisor() {
-    int a = 48, b = 18;
-    while (b != 0) {
-        int t = a % b;
-        a = b;
-        b = t;
-    }
-    (void)a;
-}
-
 extern "C" int gentle_ripple();
-extern "C" void prime_boulder();
-extern "C" void still_beacon();
+extern "C" void swift_hollow();
+extern "C" void amber_cove();
+extern "C" void eager_lantern();
 
 int main() {
     absolute_diff();
     fibonacci_sum();
-    greatest_divisor();
-    prime_boulder();
-    still_beacon();
-    return gentle_ripple();
+    swift_hollow();
+    amber_cove();
+    eager_lantern();
     return gentle_ripple();
 }
