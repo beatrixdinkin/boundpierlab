@@ -19,16 +19,6 @@ void fibonacci_sum() {
     (void)acc;
 }
 
-void greatest_divisor() {
-    int a = 48, b = 18;
-    while (b != 0) {
-        int t = a % b;
-        a = b;
-        b = t;
-    }
-    (void)a;
-}
-
 extern "C" int gentle_ripple();
 extern "C" void brisk_meadow();
 extern "C" void quiet_summit();
@@ -37,10 +27,10 @@ extern "C" void golden_summit();
 int main() {
     absolute_diff();
     fibonacci_sum();
-    greatest_divisor();
     brisk_meadow();
     quiet_summit();
     golden_summit();
+    return gentle_ripple();
     return gentle_ripple();
     return gentle_ripple();
     return gentle_ripple();
