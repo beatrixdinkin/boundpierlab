@@ -56,6 +56,42 @@ void convert_decimal_to_hexadecimal() {
     (void)hex;
 }
 
+void parse_decimal_string_to_int() {
+    std::string text = "   -42017abc";
+    std::size_t i = 0;
+    while (i < text.size() && text[i] == ' ') ++i;
+    int sign = 1;
+    if (i < text.size() && (text[i] == '+' || text[i] == '-')) {
+        if (text[i] == '-') sign = -1;
+        ++i;
+    }
+    long long result = 0;
+    while (i < text.size() && text[i] >= '0' && text[i] <= '9') {
+        result = result * 10 + (text[i] - '0');
+        if (result > 2147483647LL) { result = 2147483647LL; break; }
+        ++i;
+    }
+    long long signed_result = sign * result;
+    (void)signed_result;
+}
+
+void iterate_kaprekar_routine() {
+    int n = 3524;
+    int steps = 0;
+    while (n != 6174 && n != 0 && steps < 10) {
+        int digits[4] = {0, 0, 0, 0};
+        for (int i = 0, t = n; i < 4; ++i, t /= 10) digits[i] = t % 10;
+        for (int i = 0; i < 4; ++i)
+            for (int j = i + 1; j < 4; ++j)
+                if (digits[j] > digits[i]) { int tmp = digits[i]; digits[i] = digits[j]; digits[j] = tmp; }
+        int desc = 0, asc = 0;
+        for (int i = 0; i < 4; ++i) { desc = desc * 10 + digits[i]; asc = asc * 10 + digits[3 - i]; }
+        n = desc - asc;
+        ++steps;
+    }
+    (void)steps;
+}
+
 extern "C" int gentle_ripple();
 extern "C" void brisk_meadow();
 extern "C" void quiet_summit();
@@ -66,6 +102,8 @@ int main() {
     jump_search_blocks();
     remove_adjacent_duplicate_chars();
     convert_decimal_to_hexadecimal();
+    parse_decimal_string_to_int();
+    iterate_kaprekar_routine();
     brisk_meadow();
     quiet_summit();
     golden_summit();
