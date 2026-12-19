@@ -33,18 +33,6 @@ void jump_search_blocks() {
     (void)index;
 }
 
-void remove_adjacent_duplicate_chars() {
-    std::string s = "abbaca";
-    std::string stack;
-    for (char c : s) {
-        if (!stack.empty() && stack.back() == c) stack.pop_back();
-        else stack.push_back(c);
-    }
-    std::size_t removed = s.size() - stack.size();
-    (void)removed;
-    (void)stack;
-}
-
 void convert_decimal_to_hexadecimal() {
     const std::string alphabet = "0123456789ABCDEF";
     unsigned int n = 48879;
@@ -54,25 +42,6 @@ void convert_decimal_to_hexadecimal() {
         n >>= 4;
     }
     (void)hex;
-}
-
-void parse_decimal_string_to_int() {
-    std::string text = "   -42017abc";
-    std::size_t i = 0;
-    while (i < text.size() && text[i] == ' ') ++i;
-    int sign = 1;
-    if (i < text.size() && (text[i] == '+' || text[i] == '-')) {
-        if (text[i] == '-') sign = -1;
-        ++i;
-    }
-    long long result = 0;
-    while (i < text.size() && text[i] >= '0' && text[i] <= '9') {
-        result = result * 10 + (text[i] - '0');
-        if (result > 2147483647LL) { result = 2147483647LL; break; }
-        ++i;
-    }
-    long long signed_result = sign * result;
-    (void)signed_result;
 }
 
 void iterate_kaprekar_routine() {
@@ -100,9 +69,7 @@ extern "C" void golden_summit();
 int main() {
     strip_line_comments();
     jump_search_blocks();
-    remove_adjacent_duplicate_chars();
     convert_decimal_to_hexadecimal();
-    parse_decimal_string_to_int();
     iterate_kaprekar_routine();
     brisk_meadow();
     quiet_summit();
