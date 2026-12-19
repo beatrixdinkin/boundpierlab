@@ -1,16 +1,19 @@
 #include <string>
 #include <vector>
 
-void fibonacci_sum() {
-    int f0 = 0, f1 = 1;
-    int acc = 0;
-    for (int i = 0; i < 10; ++i) {
-        acc += f0;
-        int next = f0 + f1;
-        f0 = f1;
-        f1 = next;
+void strip_line_comments() {
+    std::string code = "int x = 5; // set x\nstd::string s = \"http://a\"; // url\nreturn x;";
+    std::string output;
+    bool in_string = false, in_comment = false;
+    for (std::size_t i = 0; i < code.size(); ++i) {
+        char c = code[i];
+        if (c == '\n') { in_comment = false; in_string = false; output.push_back(c); continue; }
+        if (in_comment) continue;
+        if (c == '"') in_string = !in_string;
+        if (!in_string && c == '/' && i + 1 < code.size() && code[i + 1] == '/') { in_comment = true; continue; }
+        output.push_back(c);
     }
-    (void)acc;
+    (void)output.size();
 }
 
 void jump_search_blocks() {
@@ -30,14 +33,39 @@ void jump_search_blocks() {
     (void)index;
 }
 
+void remove_adjacent_duplicate_chars() {
+    std::string s = "abbaca";
+    std::string stack;
+    for (char c : s) {
+        if (!stack.empty() && stack.back() == c) stack.pop_back();
+        else stack.push_back(c);
+    }
+    std::size_t removed = s.size() - stack.size();
+    (void)removed;
+    (void)stack;
+}
+
+void convert_decimal_to_hexadecimal() {
+    const std::string alphabet = "0123456789ABCDEF";
+    unsigned int n = 48879;
+    std::string hex;
+    while (n > 0) {
+        hex = alphabet[n & 15u] + hex;
+        n >>= 4;
+    }
+    (void)hex;
+}
+
 extern "C" int gentle_ripple();
 extern "C" void brisk_meadow();
 extern "C" void quiet_summit();
 extern "C" void golden_summit();
 
 int main() {
-    fibonacci_sum();
+    strip_line_comments();
     jump_search_blocks();
+    remove_adjacent_duplicate_chars();
+    convert_decimal_to_hexadecimal();
     brisk_meadow();
     quiet_summit();
     golden_summit();
